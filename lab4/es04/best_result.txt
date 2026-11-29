@@ -1,0 +1,7 @@
+Penalty guests: 0
+Penaly tables: 0
+Score cost function: 44.0
+Table 0 (5): ['Marta', 'Alessandro', 'Federico', 'Antonella', 'Elena']
+Table 1 (5): ['Giovanni', 'Giuseppe', 'Paolo', 'Federica', 'Lucia']
+Table 2 (5): ['Alberto', 'Carlotta', 'Carmela', 'Chiara', 'Matteo']
+Table 3 (5): ['Lorenzo', 'Davide', 'Francesco', 'Giulia', 'Mattia']

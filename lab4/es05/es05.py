@@ -34,8 +34,9 @@ with open('./clauses.txt') as f:
             continue
         clauses.append([int(line[0]),int(line[1]),int(line[2])])
 
-
-#constraint expression built in notes, here insert the explanation maybe
+#the construction of the expression is explained during the laboratory session, here i report the result:
+# q(x) = - x1 - x2 - x3 + x1x2 + x1x3 +x2x3 + y(2 - x1 - x2 -x 3)
+#
 #i must create an expression for each clause, and the final function to optimize will be the sum of these expressions (see function at the beginning)
 
 #create the boolean variables (x_i represents the i-th variable in the CNF expression, y_i represents the slack variable of the i-th clause)

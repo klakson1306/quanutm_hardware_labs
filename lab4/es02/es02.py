@@ -2,6 +2,8 @@ from qubovert import boolean_var
 from qubovert import QUBO
 import numpy as np
 from qubovert.sim import anneal_qubo
+import networkx as nx
+import matplotlib.pyplot as plt
 
 
 
@@ -41,5 +43,49 @@ for edge in edges:
         model += variables[i][c]*variables[j][c]
 
 solution = anneal_qubo(model,num_anneals=100)
-print(solution.best)
-print(model.is_solution_valid(solution))
+best = solution.best.state
+print(best)
+print(f'Valid solution: {model.value(best) == 0}')
+
+
+#for visualize the solution
+palette = plt.cm.Set3.colors
+assigned_color = {}
+node_colors = []
+
+for i in range(num_nodes):
+    active = [c for c in range(num_colors) if best[f'x_{i}{c}'] == 1]
+    if len(active) == 1:
+        assigned_color[i] = active[0]
+        node_colors.append(palette[active[0] % len(palette)])
+    else:
+        assigned_color[i] = None
+        node_colors.append("lightgray")
+
+#build thw graph
+G = nx.Graph()
+G.add_nodes_from(range(num_nodes))
+G.add_edges_from(edges)
+
+#mark with red the wrong assignments
+edge_colors = [
+    "red" if (assigned_color[u] is not None and assigned_color[u] == assigned_color[v]) else "black"
+    for u, v in G.edges()
+]
+
+plt.figure(figsize=(7, 5))
+pos = nx.spring_layout(G, seed=42)
+nx.draw(
+    G, pos,
+    nodelist=list(range(num_nodes)),
+    with_labels=True,
+    node_color=node_colors,
+    edge_color=edge_colors,
+    node_size=700,
+    font_color="black",
+    font_weight="bold",
+    width=2,
+)
+plt.show()
+
+
