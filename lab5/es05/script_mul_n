@@ -1,0 +1,12 @@
+vlib work
+
+vcom -2008 fa.vhd
+vcom -2008 multiplier_struc.vhd
+vcom -2008 multiplier_behav.vhd
+vcom -2008 tb_mul.vhd
+
+vsim -t 10ps work.TB_MUL -voptargs=+acc
+add wave *
+run 120 ns
+wave zoom full
+

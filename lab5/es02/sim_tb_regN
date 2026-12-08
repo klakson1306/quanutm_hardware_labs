@@ -1,0 +1,10 @@
+vlib work
+
+vcom -2008 flipflop.vhd
+vcom -2008 register.vhd
+vcom -2008 tb_reg.vhd
+
+vsim -t 10ps work.TB_REG  -voptargs=+acc
+add wave *
+run 80 ns
+wave zoom full

@@ -1,0 +1,14 @@
+vlib work
+
+
+vcom -2008 mux.vhd
+vcom -2008 Adder.vhd
+vcom -2008 FA_4bit.vhd
+vcom -2008 adder_cb_struct.vhd
+vcom -2008 tb_cb_adder.vhd
+
+vsim -t 10ps work.TB_CB_ADDER -voptargs=+acc
+add wave *
+run 150 ns
+wave zoom full
+
